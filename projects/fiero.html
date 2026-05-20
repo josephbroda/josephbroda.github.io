@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pontiac Fiero Fuel Pump Rewire</title>
+    <link rel="stylesheet" href="../styles.css">
+
+</head>
+
+<body>
+    <nav class="nav-bar">
+        <div class="nav-container">
+            <a href="../index.html" class="nav-logo">Joseph Broda - Portfolio</a>
+            <ul class="nav-links">
+                <li><a href="../index.html">Home</a></li>
+                <li><a href="../projects.html" class="active">Projects</a></li>
+                <!--     <li><a href="../../resume.html">Resume</a></li> -->
+            </ul>
+        </div>
+    </nav>
+
+    <main>
+        <section class="projects-header">
+            <h1>The Fiero Fuel Fiasco</h1>
+            <p>My car almost blew up. I rewired the whole thing.</p>
+        </section>
+
+        <section class="project-details">
+            <div class="section-card">
+                <h2>Overview</h2>
+                <p>The Pontiac Fiero is many things. It's old, it's slow, and has <a
+                        href="https://www.hotcars.com/this-is-the-story-behind-the-pontiac-fiero-catching-fire/">this
+                        quirky tendency to catch fire.</a> t also happens to be my all-time favorite car. So when I had
+                    the opportunity to pick one up, a silver 1986 GT, I dropped everything to go get it. Not only was it
+                    in my favorite color and body style (the fastback that debuted in 1986), it had the holy grail of
+                    Fiero modifications: a 3800 Series II L67 supercharged V6 engine swap. I love this engine and have
+                    had experience working on them in the past. So I figured, this solves the performance, reliability,
+                    and fire issues of the Fiero. What could go wrong?</p>
+                <h3>Turns out, a lot!</h3>
+                <p>The previous owner was a decent guy and the hardware part of the swap was in great shape and done
+                    well, and even he admitted that the wiring was a mess. But the car moved, ran great, and I didn't
+                    think much of it; I was just ecstatic to have my dream car.</p>
+            </div>
+            <div class="section-card">
+                <h2>The Incident</h2>
+                <p>The wiring for Fiero fuel pumps is "adequate" for its stock 2.5L or 2.8L engines that top out at an
+                    eye-watering 130 horsepower. But the L67, especially mine with power adders that raise its stock
+                    output from 240 to 350 horsepower, is a much thirstier beast. So when you do the swap, you have to
+                    upgrade the fuel pump and wiring. Our friend did the former, but not the latter. So the stock 18ga
+                    wiring, with its bizarrely long runs, was still in use to run a fuel pump that draws almost 4 times
+                    the current of the stock pump. Yikes!</p>
+                <br>
+                <p>So one day, a year or so after getting the car, I'm cruising around, having a blast, and it starts
+                    to
+                    sputter. Then it dies. I frantically pull over to the shoulder and start to panic. Try to crank it
+                    over, no luck. I'm on the top of Snoqualmie Pass, in the middle of summer, cars whizzing right by
+                    me.
+                    This isn't good. I camp out for a few hours while I wait for a tow (thanks, Dad). Once we got it
+                    home,
+                    I click over the key and I don't hear the fuel pump kick on. Strange. I check the fuse, it's blown.
+                    I replace it and try it again. Fuse blown again. I check the relay, it clicks and 12v is getting to
+                    the
+                    relay. This is odd.</p>
+                <br>
+                <p>Running out of things I could check with the car still on the ground, I get it in the garage and up
+                    in the air. The wiring on the car side looks fine, which leaves the tank side as the culprit. Ugh.
+                    The Fiero fuel tank runs along the center spine of the car, is irregularly shaped compared to a
+                    normal fuel tank on a regular car, and is unfathomably obnoxious to work on. I got the tank down and
+                    I did a visual inspection on the outside end of the wiring. Again, everything looks fine. I put my
+                    multimeter on the 12v and ground wire for continuity just to see what happens. Nothing. That leads
+                    to one thing: the inside of the tank. I pulled out the pump and…</p>
+                <img src="../assets/projects/fiero/theincident.jpeg" alt="Melted wires"
+                    style="max-width: 33%; height: auto; display: block; margin: 20px auto;">
+                <p>My heart sank. The 12v wire on the fuel pump was melted to the connector. That was the worst thing I
+                    could have ever seen; though I was relieved that's all that happened, because that could have easily
+                    been a fire. But I had my work cut out for me, and the only way this project could go from here is
+                    up.</p>
+            </div>
+            <div class="section-card">
+                <h2>The Fix</h2>
+                <p>I have never built or designed wiring in my life. But with custom builds like this, you either learn
+                    a new skill or your car becomes an expensive lawn ornament. Most standard shops won't touch a custom
+                    engine swap with a ten-foot pole. So, I hit the forums, researched what other builders had done with
+                    a similar setup as mine, and decided the only safe way forward was to build a completely isolated,
+                    dedicated circuit from the battery to the pump.</p>
+                <img src="../assets/projects/fiero/schematic.jpg" alt="Wiring Schematic"
+                    style="max-width: 75%; height: auto; display: block; margin: 20px auto;">
+                <p>My new high-flow pump drew 12a continuous and 15a peak, way too much juice for the stock setup
+                    designed around a measly 5a draw. To handle this, I stepped up to heavy-duty 12ga wire for the full
+                    run, fused it at the battery, and ran it to a new relay. To keep things clean, I reused the factory
+                    ECU trigger and fuel sender lines since they were known-good, low-amp signals.</p>
+                <br>
+                <p>Inside the tank, I installed a new bulkhead connector using specialized Teflon-insulated wiring to
+                    withstand gasoline submersion. I also added a dedicated chassis ground for the pump, leaving the
+                    once-shared factory pump and sender ground to solely handle just the fuel gauge.</p>
+                <br>
+                <p>After meticulously looming the new harness, mapping the runs, and mastering the art of a proper
+                    weather-tight crimp, it was time for the moment of truth. Naturally, I wasn't about to wrestle that
+                    obnoxious tank back into the car without testing my work first. I hooked up a temporary power
+                    source, verified everything worked on the bench, and then hoisted the tank back into the chassis. I
+                    dropped the car off the jack stands, hopped in the driver's seat, and turned the key to the on
+                    position.</p>
+                <br>
+                <p>Bzzzzzz. The fuel pump primed instantly. The relief was palpable. I turned the key the rest of the
+                    way, and the supercharged V6 fired to life like it had never died. There is no better feeling than
+                    taking a system that was actively trying to incinerate itself, engineering a proper fix from
+                    scratch, and getting it back on the road safer and more reliable than before.</p>
+            </div>
+            <div class="section-card">
+                <h2>Conclusion</h2>
+                <p>On the surface, this project looks like an unrelated hobby and is out of the scope of this site. But
+                    I'd argue that this was one of the most important projects I could have tackled as a student. Not
+                    only did I learn about wiring, which while not the most exciting topic, is still an essential skill,
+                    even in IT. But the big takeaway here is that I inherited an undocumented system that "ran on my
+                    machine" and had to explore and investigate how it worked and how to fix it myself. Turns out,
+                    troubleshooting a hodgepodge of 40-year-old OEM and custom wiring is exactly like troubleshooting IT
+                    infrastructure. It's just as full of shortcuts, workarounds, and borderline sketchy hacks to get the
+                    job done. Though the difference is if you mess up a network or domain configuration, the server room
+                    doesn't (usually) catch fire.</p>
+            </div>
+            <div class="section-card">
+                <h2>Technologies & Skills</h2>
+                <div>
+                    <span class="tech-tag">Electrical Troubleshooting</span>
+                    <span class="tech-tag">Root Cause Analysis</span>
+                    <span class="tech-tag">Quality Assurance & Testing</span>
+                    <span class="tech-tag">System Design & Integration</span>
+                </div>
+            </div>
+        </section>
+    </main>
+    <footer>
+        <p>&copy; 2026 Joseph Broda</p>
+    </footer>
+</body>
+
+</html>
