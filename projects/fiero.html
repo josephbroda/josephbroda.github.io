@@ -69,37 +69,35 @@
 
                 <section id="overview" aria-labelledby="overview-heading">
                     <h2 id="overview-heading">Overview</h2>
-                    <p>The Pontiac Fiero is many things. It's old, it's slow, and has <a href="https://www.hotcars.com/this-is-the-story-behind-the-pontiac-fiero-catching-fire/" target="_blank" rel="noopener">this quirky tendency to catch fire.</a> It also happens to be my all-time favorite car. So when I had the opportunity to pick up a silver 1986 GT, I dropped everything to go get it. Not only was it in my favorite color and body style (the fastback that debuted in 1986), it had the holy grail of Fiero modifications: a 3800 Series II L67 supercharged V6 engine swap. I love this engine. It's famously reliable, cheap to own, and easy to make power with. I also have prior experience working on them in other cars, so I figured this solves the performance, reliability, and fire issues of the Fiero. What could go wrong?</p>
-
-                    <h3>Turns out, a lot!</h3>
-                    <p>The previous owner was a decent guy and the hardware part of the swap was in great shape and done well, and even he admitted that the wiring was a mess. But the car moved, ran great, and I didn't think much of it; I was just ecstatic to have my dream car.</p>
+                    <p>When I had the opportunity to pick up my dream car, a silver 1986 Pontiac Fiero GT with a 3800 Series II L67 supercharged V6 swap, I dropped everything to get it. The L67 is famously reliable, cheap to own, and easy to make power with, and I already had experience working on the platform in other cars. The drivetrain side of the swap was in great shape, though even the previous owner admitted the wiring was a mess. With power adders pushing output from 240 to 350 horsepower, and the car being daily-driven for years, what could go wrong?</p>
                 </section>
 
                 <section id="the-incident" aria-labelledby="incident-heading">
                     <h2 id="incident-heading">The Incident</h2>
-                    <p>The wiring for Fiero fuel pumps is "adequate" for its stock 2.5L or 2.8L engines that top out at an eye-watering 130 horsepower. But the L67, especially mine with power adders that raise its stock output from 240 to 350 horsepower, is a much thirstier beast. So when you do the swap, you have to upgrade the fuel pump and wiring. Our friend did the former, but not the latter. So the stock 18ga wiring, with its bizarrely long runs that's infamous for voltage drop, was still in use to run a fuel pump that draws almost 4 times the current of the stock pump. Yikes!</p>
-                    <p>So one day, a year or so after getting the car, I'm cruising around, having a blast, and it starts to sputter. Then it dies. I frantically pull over to the shoulder and start to panic. Try to crank it over, no luck. I'm on the top of Snoqualmie Pass, in the middle of summer, cars whizzing right by me. This isn't good. I camp out for a few hours while I wait for a tow (thanks, Dad). Once we got it home, I click over the key and I don't hear the fuel pump kick on. Strange. I check the fuse, it's blown. I replace it and try it again. Fuse blown again. I check the relay, it clicks and 12v is getting to the relay. This is odd.</p>
-                    <p>Running out of things I could check with the car still on the ground, I get it in the garage and up in the air. The wiring on the car side looks fine, which leaves the tank side as the culprit. Ugh. The Fiero fuel tank runs along the center spine of the car, is irregularly shaped compared to a normal fuel tank on a regular car, and is unfathomably obnoxious to work on. I got the tank down and I did a visual inspection on the outside end of the wiring. Again, everything looks fine. I put my multimeter on the 12v and ground wire for continuity just to see what happens. Nothing. That leads to one thing: the inside of the tank. I pulled out the pump and…</p>
+                    <p>The Fiero's stock fuel pump wiring is meant for 130 hp engines and a measly 5a draw, with notoriously long runs prone to voltage drop. Upgrading to a high-flow pump for a 350 hp L67 requires upgrading the wiring too, which hadn't been done, leaving stock 18ga wire handling a pump drawing nearly four times the stock current.</p>
+                    <p>About a year later, the car sputtered and died on top of Snoqualmie Pass. After getting it home, I found a blown fuel pump fuse. Replacing it blew it again, even though the relay clicked and had 12v getting to it. With the car-side wiring looking fine and the Fiero's irregularly shaped center-spine fuel tank requiring a drop to inspect, external checks and a multimeter continuity test on the 12v and ground wires pointed straight inside the tank.</p>
 
                     <figure class="doc-figure">
                         <img src="../assets/projects/fiero/theincident.jpeg" alt="Melted wires">
                     </figure>
 
-                    <p>My heart sank. The 12v wire on the fuel pump was melted to the connector. That was the worst thing I could have ever seen; though I was relieved that's all that happened, because that could have easily been a fire. But I had my work cut out for me, and the only way this project could go from here is up.</p>
+                    <p>Inside, the 12v wire on the fuel pump was melted to the connector. Relief that it didn't start a fire, and a clear signal that I had to fix it right.</p>
                 </section>
 
                 <section id="the-fix" aria-labelledby="fix-heading">
                     <h2 id="fix-heading">The Fix</h2>
-                    <p>I have never built or designed wiring in my life. But with custom builds like this, you either learn a new skill or your car becomes an expensive lawn ornament. Most standard shops won't touch a custom engine swap with a ten-foot pole. So, I hit the forums, researched what other builders had done with a similar setup as mine, and decided the only safe way forward was to build a completely isolated, dedicated circuit from the battery to the pump.</p>
+                    <p>I had never built or designed wiring before, and most standard shops won't touch a custom engine swap with a ten-foot pole. After researching similar builds on forums, I engineered a completely isolated, dedicated circuit from the battery to the pump.</p>
 
                     <figure class="doc-figure">
                         <img src="../assets/projects/fiero/schematic.jpg" alt="Wiring Schematic">
                     </figure>
 
-                    <p>My new high-flow pump drew 12a continuous and 15a peak, way too much juice for the stock setup designed around a measly 5a draw. To handle this, I stepped up to heavy-duty 12ga wire for the full run, fused it at the battery, and ran it to a new relay. To keep things clean, I reused the factory ECU trigger and fuel sender lines since they were known-good, low-amp signals.</p>
-                    <p>Inside the tank, I installed a new bulkhead connector using specialized Teflon-insulated wiring to withstand gasoline submersion. I also added a dedicated chassis ground for the pump, leaving the once-shared factory pump and sender ground to solely handle just the fuel gauge.</p>
-                    <p>After meticulously looming the new harness, mapping the runs, and mastering the art of a proper weather-tight crimp, it was time for the moment of truth. Naturally, I wasn't about to wrestle that obnoxious tank back into the car without testing my work first. I hooked up a temporary power source, verified everything worked on the bench, and then hoisted the tank back into the chassis. I dropped the car off the jack stands, hopped in the driver's seat, and turned the key to the on position.</p>
-                    <p>Bzzzzzz. The fuel pump primed instantly. The relief was palpable. I turned the key the rest of the way, and the supercharged V6 fired to life like it had never died. There is no better feeling than taking a system that was actively trying to incinerate itself, engineering a proper fix from scratch, and getting it back on the road safer and more reliable than before.</p>
+                    <ul>
+                        <li><strong>Power &amp; Circuit Design:</strong> Stepped up to heavy-duty 12ga wire for the full run to handle the new pump's 12a continuous and 15a peak draw, fusing it at the battery and routing it to a new relay. Reused the known-good, low-amp factory ECU trigger and fuel sender lines.</li>
+                        <li><strong>In-Tank &amp; Grounding:</strong> Installed a new bulkhead connector with Teflon-insulated wiring rated for gasoline submersion, and added a dedicated chassis ground for the pump so the original shared ground only handled the fuel gauge.</li>
+                        <li><strong>Harness &amp; Bench Validation:</strong> Mapped the runs, loomed the harness, mastered weather-tight crimps, and bench-tested the setup with a temporary power source before hoisting the tank back in.</li>
+                    </ul>
+                    <p>Once reinstalled, the pump primed immediately and the supercharged V6 fired right up, safer and more reliable than before.</p>
                 </section>
 
                 <section id="conclusion" aria-labelledby="conclusion-heading">
