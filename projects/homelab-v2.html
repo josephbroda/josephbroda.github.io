@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Homelab Update: Clustering and Local AI - Joseph Broda</title>
+    <link rel="stylesheet" href="../styles.css">
+</head>
+
+<body>
+    <div class="doc-shell">
+        <aside class="sidebar">
+            <input type="checkbox" id="nav-toggle" class="nav-toggle" aria-label="Toggle navigation menu">
+            <div class="sidebar-header">
+                <div class="sidebar-brand">
+                    <a href="../index.html" class="site-title">Joseph Broda</a>
+                    <span class="site-meta">Project Portfolio</span>
+                </div>
+                <label for="nav-toggle" class="nav-toggle-btn">Menu</label>
+            </div>
+
+            <nav class="sidebar-nav" aria-label="Primary documentation navigation">
+                <div class="nav-group">
+                    <p class="nav-heading">Documentation</p>
+                    <ul class="nav-list">
+                        <li><a href="../index.html">Overview</a></li>
+                        <!-- <li><a href="../resume.html">Resume</a></li> -->
+                    </ul>
+                </div>
+
+                <div class="nav-group">
+                    <p class="nav-heading">Project Entries</p>
+                    <ul class="nav-list">
+                        <li><a href="activedirectory/ad1.html">JoeCorp: Active Directory</a></li>
+                        <li><a href="proxmoxserver.html">Remote Proxmox Server</a></li>
+                        <li>
+                            <a href="homelab-v2.html" aria-current="page">Homelab Update: Clustering and Local AI</a>
+                            <ul class="nav-sublist">
+                                <li><a href="#overview">Overview</a></li>
+                                <li><a href="#what-worked-well">What Worked Well</a></li>
+                                <li><a href="#infrastructure-networking-upgrades">Infrastructure &amp; Networking Upgrades</a></li>
+                                <li><a href="#adding-node-2">Adding Node 2: Repurposing the Gaming Rig</a></li>
+                                <li><a href="#workloads">Workloads: Local AI and Headless Game Streaming</a></li>
+                                <li><a href="#technologies-skills">Technologies &amp; Skills</a></li>
+                            </ul>
+                        </li>
+                        <li><a href="fiero.html">The Fiero Fuel Fiasco</a></li>
+                        <li><a href="https://github.com/josephbroda/ps-hash" target="_blank" rel="noopener">ps-hash (GitHub)</a></li>
+                    </ul>
+                </div>
+
+                <div class="nav-group">
+                    <p class="nav-heading">Links</p>
+                    <ul class="nav-list">
+                        <li><a href="https://github.com/josephbroda" target="_blank" rel="noopener">GitHub</a></li>
+                        <li><a href="https://www.linkedin.com/in/joseph-broda-8175b0359" target="_blank" rel="noopener">LinkedIn</a></li>
+                    </ul>
+                </div>
+            </nav>
+        </aside>
+
+        <main class="doc-main">
+            <article class="doc-content">
+                <header class="doc-header">
+                    <p class="doc-breadcrumb"><a href="../index.html">Overview</a> / <a href="../index.html#projects">Projects</a> / Homelab Update: Clustering and Local AI</p>
+                    <h1>Homelab Update: Clustering and Local AI</h1>
+                </header>
+
+                <section id="overview" aria-labelledby="overview-heading">
+                    <h2 id="overview-heading">Overview</h2>
+                    <p>When I built my first Proxmox server, the goal was simple: build a dedicated, always-on, and reliable, self-hosted virtualization box on a student budget. Over the last year, that single-node setup slowly grew into a two-node cluster. While it was mostly a series of weekend projects plugging existing hardware together whenever I hit a bottleneck or wanted to test something new, everything ended up clicking together like it was planned from the start.</p>
+                </section>
+
+                <section id="what-worked-well" aria-labelledby="what-worked-well-heading">
+                    <h2 id="what-worked-well-heading">What Worked Well</h2>
+                    <p>Before changing anything, it is worth noting what held up without needing a rework. The core foundation from the original build did its job all year:</p>
+                    <ul>
+                        <li><strong>Power &amp; Out-of-Band Access:</strong> My APC UPS and JetKVM handled power events and remote console access without a hitch, making it easy to experiment without worrying about locking myself out or corrupting storage during an outage. Additionally, building my NUT environment with a client-server architecture from the start made this migration, and added systems, plug and play.</li>
+                        <li><strong>Remote Networking:</strong> Tailscale continued to make remote administration painless from campus or on the road without poking holes in my firewall, and JetKVM came in clutch more than a few times.</li>
+                    </ul>
+                </section>
+
+                <section id="infrastructure-networking-upgrades" aria-labelledby="infrastructure-networking-upgrades-heading">
+                    <h2 id="infrastructure-networking-upgrades-heading">Infrastructure &amp; Networking Upgrades</h2>
+                    <p>As I started spinning up more services, running everything on one box started to feel cramped, and keeping management services on the same hypervisor they were monitoring made less sense.</p>
+                    <ul>
+                        <li><strong>Decoupling Management:</strong> I moved my NUT server and Tailscale subnet router onto a Raspberry Pi 4B, passing my management VLAN straight through it. That gave me cleaner separation of duties, kept remote access alive even if a hypervisor went down, and allowed the Pi to double as a Corosync QDevice so a two-node Proxmox cluster could actually maintain quorum.</li>
+                        <li><strong>Multi-Gig Backbone:</strong> Gigabit networking started showing its age once I began moving large VM images and datasets around. I upgraded my client links to 2.5GbE and connected the servers at 10GbE using used Intel X520 NICs and DAC cables.</li>
+                        <li><strong>Shifting to LXCs:</strong> Instead of burning RAM on full virtual machines for every small service, I standardized on Linux Containers (LXC) for lightweight infrastructure staples like Pi-hole (configured with replication and high availability across the cluster) and Beszel for resource monitoring.</li>
+                    </ul>
+                </section>
+
+                <section id="adding-node-2" aria-labelledby="adding-node-2-heading">
+                    <h2 id="adding-node-2-heading">Adding Node 2: Repurposing the Gaming Rig</h2>
+                    <p>My original Proxmox node (<code>pve1</code>), running a Ryzen 9 3950X and 64GB of ECC memory, was starting to bump up against its RAM ceiling once I dropped my old RX 6950 XT into it for GPU workloads and built up more VMs and services. I repurposed my gaming PC, a Ryzen 9 5950X with 96GB of DDR4 and an RX 7900 XTX, originally pieced together on a scrappy budget from an eBay bent-pin CPU deal and pre-spike RAM prices, into a second Proxmox node (<code>pve2</code>).</p>
+                    <p>Splitting the roles kept things clean. <code>pve1</code> still holds all of my critical storage on ZFS and runs my core infrastructure, while <code>pve2</code> acts as pure, stateless compute. Having a second node opened the door to live migrations, high-availability failover testing, and Software-Defined Networking (SDN) for isolated private networks. Between the extra memory headroom across the cluster and SDN spanning both hosts, I can also expand my virtual Active Directory lab across nodes without exposing any of those Windows VMs to my real home network, putting hardware to work that was mostly sitting idle.</p>
+                </section>
+
+                <section id="workloads" aria-labelledby="workloads-heading">
+                    <h2 id="workloads-heading">Workloads: Local AI and Headless Game Streaming</h2>
+                    <p>With two GPUs and a combined 40GB of VRAM across the cluster, this allowed me to experiment with fully-local AI:</p>
+                    <ul>
+                        <li><strong>Split-Node Local AI:</strong> Rather than cramming everything onto one machine, I split the stack by hardware strengths. <code>pve1</code> (with the 6950 XT) handles the frontend and orchestration: Open WebUI, automated meta prompting, subagents, a local gpu-accelerated RAG pipeline I use for indexing car repair manuals and technical forum threads, and mobile messaging integration via Hermes and a spare Mac mini running BlueBubbles. <code>pve2</code> (with the 7900 XTX and 96GB of system RAM) handles the heavy compute, running larger VRAM-resident models as well as sparse Mixture-of-Experts models that efficiently spill into system memory.</li>
+                        <li><strong>Sandboxed Agentic Ops:</strong> I also wanted to experiment with giving an AI assistant visibility into my lab without handing it the keys to the castle. I isolated Open Terminal inside its own LXC and gave it passwordless, read-only "auditor" SSH access to specific containers. It can inspect logs, diagnose issues, and draft fixes safely without having permission to break anything on its own.</li>
+                        <li><strong>Headless Game Streaming:</strong> Since <code>pve2</code> used to be my gaming rig, I still wanted to use it for games without giving up the hypervisor. Running Polaris, a fork of Sunshine specifically designed for headless deployments, directly inside an LXC lets me stream games cleanly while skipping the headaches of VFIO GPU passthrough into a Windows VM and avoiding the tangle of custom shell scripts and systemd workarounds normally needed to run standard Sunshine headless with arbitrary resolutions and refresh rates.</li>
+                    </ul>
+                </section>
+
+                <section id="technologies-skills" aria-labelledby="technologies-skills-heading">
+                    <h2 id="technologies-skills-heading">Technologies &amp; Skills</h2>
+                    <ul>
+                        <li>Proxmox VE Clustering &amp; High Availability</li>
+                        <li>Linux Containers (LXC) &amp; ZFS Storage</li>
+                        <li>Multi-Gig Networking (10GbE / 2.5GbE), SDN &amp; Tailscale</li>
+                        <li>Local LLM Inference, RAG Pipelines &amp; Container Sandboxing</li>
+                        <li>Network UPS Tools (NUT) &amp; Out-of-Band Management</li>
+                    </ul>
+                </section>
+            </article>
+        </main>
+    </div>
+</body>
+
+</html>
