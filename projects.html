@@ -4,68 +4,135 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Projects - Joseph Broda</title>
+    <title>Projects Index - Joseph Broda</title>
     <link rel="stylesheet" href="styles.css">
 </head>
 
 <body>
-    <nav class="nav-bar">
-        <div class="nav-container">
-            <a href="index.html" class="nav-logo">Projects</a>
-            <ul class="nav-links">
-                <li><a href="index.html">Home</a></li>
-                <li><a href="projects.html" class="active">Projects</a></li>
-                <!-- <li><a href="resume.html">Resume</a></li> -->
-
-            </ul>
-        </div>
-    </nav>
-
-    <main>
-        <section class="projects-header">
-            <h1>Projects</h1>
-            <p>Here's some of the projects I have worked on.</p>
-        </section>
-
-        <section class="projects-grid">
-            <div class="project-card">
-                <img src="assets/about/fiero.jpg" alt="Description" class="project-image">
-                <div class="project-content">
-                    <h3>The Fiero Fuel Fiasco</h3>
-                    <p>My car almost blew up. I rewired the whole thing.</p>
-                    <a href="projects/fiero.html" class="btn-secondary">View Details</a>
+    <div class="doc-shell">
+        <aside class="sidebar">
+            <input type="checkbox" id="nav-toggle" class="nav-toggle" aria-label="Toggle navigation menu">
+            <div class="sidebar-header">
+                <div class="sidebar-brand">
+                    <a href="index.html" class="site-title">Joseph Broda</a>
+                    <span class="site-meta">Project Portfolio</span>
                 </div>
+                <label for="nav-toggle" class="nav-toggle-btn">Menu</label>
             </div>
-            <div class="project-card">
-                <img src="assets/projects/joecorp/ad1.png" alt="Description" class="project-image">
-                <div class="project-content">
-                    <h3>JoeCorp - Initial Deployment</h3>
-                    <p>A self-guided exploration into on-premises Windows administration. </p>
-                    <a href="projects/activedirectory/ad1.html" class="btn-secondary">View Details</a>
-                </div>
-            </div>
-            <div class="project-card">
-                <img src="assets/projects/proxmoxserver/proxmox.jpg" alt="Description" class="project-image">
-                <div class="project-content">
-                    <h3>Remote Proxmox Server</h3>
-                    <p>Frustration turns to inspiration in this remote hardware deployment project.</p>
-                    <a href="projects/proxmoxserver.html" class="btn-secondary">View Details</a>
-                </div>
-            </div>
-            <div class="project-card">
-                <img src="assets/projects/powershell/ps-hash.jpg" alt="Description" class="project-image">
-                <div class="project-content">
-                    <h3>ps-hash</h3>
-                    <p>A PowerShell script to compare and validate hash values. </p>
-                    <a href="https://github.com/josephbroda/ps-hash" class="btn-secondary">View GitHub</a>
-                </div>
-            </div>
-        </section>
-    </main>
 
-    <footer>
-        <p>&copy; 2026 Joseph Broda</p>
-    </footer>
+            <nav class="sidebar-nav" aria-label="Primary documentation navigation">
+                <div class="nav-group">
+                    <p class="nav-heading">Documentation</p>
+                    <ul class="nav-list">
+                        <li><a href="index.html">Overview</a></li>
+                        <li><a href="projects.html" aria-current="page">Projects Index</a></li>
+                        <!-- <li><a href="resume.html">Resume</a></li> -->
+                    </ul>
+                </div>
+
+                <div class="nav-group">
+                    <p class="nav-heading">Project Entries</p>
+                    <ul class="nav-list">
+                        <li><a href="projects/activedirectory/ad1.html">JoeCorp: Active Directory</a></li>
+                        <li><a href="projects/proxmoxserver.html">Remote Proxmox Server</a></li>
+                        <li><a href="projects/fiero.html">The Fiero Fuel Fiasco</a></li>
+                        <li><a href="https://github.com/josephbroda/ps-hash" target="_blank" rel="noopener">ps-hash (GitHub)</a></li>
+                    </ul>
+                </div>
+
+                <div class="nav-group">
+                    <p class="nav-heading">Links</p>
+                    <ul class="nav-list">
+                        <li><a href="https://github.com/josephbroda" target="_blank" rel="noopener">GitHub</a></li>
+                        <li><a href="https://www.linkedin.com/in/joseph-broda-8175b0359" target="_blank" rel="noopener">LinkedIn</a></li>
+                    </ul>
+                </div>
+            </nav>
+        </aside>
+
+        <main class="doc-main">
+            <div class="doc-content">
+                <header class="doc-header">
+                    <p class="doc-breadcrumb"><a href="index.html">Overview</a> / Projects</p>
+                    <h1>Projects Index</h1>
+                    <p class="doc-lead">Technical documentation covering enterprise systems administration, homelab infrastructure, scripting utilities, and hardware root-cause troubleshooting.</p>
+                </header>
+
+                <section aria-labelledby="directory-heading">
+                    <h2 id="directory-heading">Directory</h2>
+                    <table class="spec-table">
+                        <thead>
+                            <tr>
+                                <th>Entry</th>
+                                <th>Domain</th>
+                                <th>Focus</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><a href="projects/activedirectory/ad1.html">JoeCorp AD Forest</a></td>
+                                <td>Identity &amp; Policy</td>
+                                <td>Server 2025 Core DCs, GPO lockdown, <code>ntdsutil</code> recovery</td>
+                            </tr>
+                            <tr>
+                                <td><a href="projects/proxmoxserver.html">Remote Proxmox Server</a></td>
+                                <td>Virtualization &amp; DR</td>
+                                <td>Proxmox VE 8, ZFS pools, PBS, NUT UPS, JetKVM</td>
+                            </tr>
+                            <tr>
+                                <td><a href="projects/fiero.html">The Fiero Fuel Fiasco</a></td>
+                                <td>Hardware &amp; RCA</td>
+                                <td>12V load analysis, Bosch relay circuit, PTFE harness</td>
+                            </tr>
+                            <tr>
+                                <td><a href="https://github.com/josephbroda/ps-hash" target="_blank" rel="noopener">ps-hash</a></td>
+                                <td>Automation CLI</td>
+                                <td>PowerShell SHA256/MD5 file hash verification</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </section>
+
+                <section aria-labelledby="summaries-heading">
+                    <h2 id="summaries-heading">Project Summaries</h2>
+                    <ul class="entry-list">
+                        <li class="entry-item">
+                            <h3 class="entry-title"><a href="projects/activedirectory/ad1.html">JoeCorp: Active Directory Forest Deployment</a></h3>
+                            <p class="entry-meta">Active Directory &middot; Server Core &middot; Group Policy &middot; pfSense</p>
+                            <p class="entry-summary">A virtualized enterprise Windows domain featuring redundant Server Core DCs, centralized GPO lockdown, and <code>ntdsutil</code> disaster recovery.</p>
+                            <a href="projects/activedirectory/ad1.html" class="entry-link">Read documentation &rarr;</a>
+                        </li>
+
+                        <li class="entry-item">
+                            <h3 class="entry-title"><a href="projects/proxmoxserver.html">Remote Proxmox Server</a></h3>
+                            <p class="entry-meta">Proxmox VE &middot; ZFS &middot; Disaster Recovery &middot; NUT Automation</p>
+                            <p class="entry-summary">A 24/7 headless virtualization host engineered for dorm acoustics, zero bit-rot with ECC &amp; ZFS, and automated graceful power-cut shutdown.</p>
+                            <a href="projects/proxmoxserver.html" class="entry-link">Read documentation &rarr;</a>
+                        </li>
+
+                        <li class="entry-item">
+                            <h3 class="entry-title"><a href="projects/fiero.html">The Fiero Fuel Fiasco: Rewiring &ldquo;Gilbert&rdquo;</a></h3>
+                            <p class="entry-meta">Root Cause Analysis &middot; Circuit Design &middot; Automotive Electrical</p>
+                            <p class="entry-summary">When a supercharged 1986 Pontiac Fiero suffered an in-tank electrical meltdown, I performed root cause analysis, calculated loads, and built an isolated circuit.</p>
+                            <a href="projects/fiero.html" class="entry-link">Read documentation &rarr;</a>
+                        </li>
+
+                        <li class="entry-item">
+                            <h3 class="entry-title"><a href="https://github.com/josephbroda/ps-hash" target="_blank" rel="noopener">ps-hash</a></h3>
+                            <p class="entry-meta">PowerShell &middot; Cryptography &middot; CLI Tool</p>
+                            <p class="entry-summary">A lightweight PowerShell automation tool to calculate, compare, and validate cryptographic hash values (SHA256, MD5) for software verification.</p>
+                            <a href="https://github.com/josephbroda/ps-hash" target="_blank" rel="noopener" class="entry-link">View repository on GitHub &rarr;</a>
+                        </li>
+                    </ul>
+                </section>
+
+                <footer class="doc-footer">
+                    <span>&copy; 2026 Joseph Broda</span>
+                    <span><a href="index.html">Back to Overview</a></span>
+                </footer>
+            </div>
+        </main>
+    </div>
 </body>
 
 </html>

@@ -4,78 +4,128 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Joseph Broda - Portfolio</title>
+    <title>Joseph Broda - IT Administration &amp; Systems</title>
     <link rel="stylesheet" href="styles.css">
 </head>
 
 <body>
-    <nav class="nav-bar">
-        <div class="nav-container">
-            <a href="index.html" class="nav-logo">Joseph Broda - Portfolio</a>
-            <ul class="nav-links">
-                <li><a href="index.html" class="active">Home</a></li>
-                <li><a href="projects.html">Projects</a></li>
-                <!-- <li><a href="resume.html">Resume</a></li> -->
-            </ul>
-        </div>
-    </nav>
-    <main>
-        <section class="hero">
-            <h1>Hello, I'm Joe.</h1>
-            <div class="cert-list">
-                <span class="obtained-cert">A+</span>
-                <!-- <span class="cert-spacer"</span> -->
-                <!-- <span class="desired-cert">Net+ (in progress)</span>
-                <span class="desired-cert">Sec+ (in progress)</span> -->
-            </div>
-            <br>
-            <p class="subtitle">IT Administration student at Central Washington University.</p>
-            <p class="subtitle">Dog dad. Music nerd. Into systems, servers, and quirky cars.</p>
-        </section>
-        <section class="latest-project">
-            <h2>Featured Project</h2>
-            <div class="project-card featured">
-                <img src="assets/projects/joecorp/ad1.png" alt="Description" class="project-image">
-                <div class="project-content">
-                    <h3>JoeCorp - Initial Deployment</h3>
-                    <p>A self-guided exploration into on-premises Windows administration. </p>
-                    <a href="projects/activedirectory/ad1.html" class="btn-secondary">View Project</a>
+    <div class="doc-shell">
+        <aside class="sidebar">
+            <input type="checkbox" id="nav-toggle" class="nav-toggle" aria-label="Toggle navigation menu">
+            <div class="sidebar-header">
+                <div class="sidebar-brand">
+                    <a href="index.html" class="site-title">Joseph Broda</a>
+                    <span class="site-meta">Project Portfolio</span>
                 </div>
+                <label for="nav-toggle" class="nav-toggle-btn">Menu</label>
             </div>
-            <br>
-            <div style="text-align: center;">
-                <a href="projects.html" class="btn-primary">View All Projects</a>
-            </div>
-        </section>
-        <section class="hero">
-            <h1>About Me</h1>
 
-            <div class="polaroid-gallery">
-                <div class="polaroid">
-                    <img src="assets/about/hopper.jpg" alt="Hopper">
-                    <p style="text-align: center; margin-top: 10px; font-family: inherit;">Hopper</p>
+            <nav class="sidebar-nav" aria-label="Primary documentation navigation">
+                <div class="nav-group">
+                    <p class="nav-heading">Documentation</p>
+                    <ul class="nav-list">
+                        <li>
+                            <a href="index.html" aria-current="page">Overview</a>
+                            <ul class="nav-sublist">
+                                <li><a href="#projects">Featured Projects</a></li>
+                                <li><a href="#technical-focus">Core Technical Focus</a></li>
+                            </ul>
+                        </li>
+                        <li><a href="projects.html">Projects Index</a></li>
+                        <!-- <li><a href="resume.html">Resume</a></li> -->
+                    </ul>
                 </div>
-                <div class="polaroid">
-                    <img src="assets/about/fiero.jpg" alt="Pontiac Fiero">
-                    <p style="text-align: center; margin-top: 10px; font-family: inherit;">"Gilbert" the Fiero</p>
+
+                <div class="nav-group">
+                    <p class="nav-heading">Project Entries</p>
+                    <ul class="nav-list">
+                        <li><a href="projects/activedirectory/ad1.html">JoeCorp: Active Directory</a></li>
+                        <li><a href="projects/proxmoxserver.html">Remote Proxmox Server</a></li>
+                        <li><a href="projects/fiero.html">The Fiero Fuel Fiasco</a></li>
+                        <li><a href="https://github.com/josephbroda/ps-hash" target="_blank" rel="noopener">ps-hash (GitHub)</a></li>
+                    </ul>
                 </div>
-                <div class="polaroid">
-                    <img src="assets/about/poppy.jpg" alt="Poppy">
-                    <p style="text-align: center; margin-top: 10px; font-family: inherit;">Poppy</p>
+
+                <div class="nav-group">
+                    <p class="nav-heading">Links</p>
+                    <ul class="nav-list">
+                        <li><a href="https://github.com/josephbroda" target="_blank" rel="noopener">GitHub</a></li>
+                        <li><a href="https://www.linkedin.com/in/joseph-broda-8175b0359" target="_blank" rel="noopener">LinkedIn</a></li>
+                    </ul>
                 </div>
+            </nav>
+        </aside>
+
+        <main class="doc-main">
+            <div class="doc-content">
+                <header class="doc-header">
+                    <h1>Joseph Broda</h1>
+                    <p class="doc-lead">IT Administration student at Central Washington University & intern @ SnoPUD</p>
+                    <p class="doc-meta">Certifications: CompTIA A+ &middot; CompTIA Network+</p>
+                    <p class="doc-links">
+                        <a href="projects.html">Projects Index</a>
+                        <a href="https://github.com/josephbroda" target="_blank" rel="noopener">github.com/josephbroda</a>
+                        <a href="https://www.linkedin.com/in/joseph-broda-8175b0359" target="_blank" rel="noopener">LinkedIn</a>
+                    </p>
+                </header>
+
+                <section id="projects" aria-labelledby="projects-heading">
+                    <h2 id="projects-heading">Featured Projects</h2>
+                    <ul class="entry-list">
+                        <li class="entry-item">
+                            <h3 class="entry-title"><a href="projects/activedirectory/ad1.html">JoeCorp: Active Directory Forest Deployment</a></h3>
+                            <p class="entry-meta">Active Directory &middot; Windows Server 2025 Core &middot; Group Policy &middot; pfSense &middot; ntdsutil</p>
+                            <p class="entry-summary">A virtualized enterprise Windows domain featuring redundant Server Core domain controllers, centralized GPO lockdown, and <code>ntdsutil</code> metadata cleanup recovery.</p>
+                            <a href="projects/activedirectory/ad1.html" class="entry-link">Read documentation &rarr;</a>
+                        </li>
+
+                        <li class="entry-item">
+                            <h3 class="entry-title"><a href="projects/proxmoxserver.html">Remote Proxmox Server</a></h3>
+                            <p class="entry-meta">Proxmox VE 8 &middot; ZFS &middot; Proxmox Backup Server &middot; NUT &middot; Tailscale &middot; JetKVM</p>
+                            <p class="entry-summary">A 24/7 headless virtualization host engineered for dorm acoustics, ECC and ZFS bit-rot protection, out-of-band KVM recovery, and automated graceful power-cut shutdown.</p>
+                            <a href="projects/proxmoxserver.html" class="entry-link">Read documentation &rarr;</a>
+                        </li>
+
+                        <li class="entry-item">
+                            <h3 class="entry-title"><a href="projects/fiero.html">The Fiero Fuel Fiasco: Rewiring &ldquo;Gilbert&rdquo;</a></h3>
+                            <p class="entry-meta">Root Cause Analysis &middot; Circuit Design &middot; 12V Automotive Electrical &middot; Bench Testing</p>
+                            <p class="entry-summary">Root cause analysis of an electrical meltdown in a supercharged 1986 Pontiac Fiero, followed by load calculations and fabrication of an isolated high-current fuel pump circuit.</p>
+                            <a href="projects/fiero.html" class="entry-link">Read documentation &rarr;</a>
+                        </li>
+
+                        <li class="entry-item">
+                            <h3 class="entry-title"><a href="https://github.com/josephbroda/ps-hash" target="_blank" rel="noopener">ps-hash</a></h3>
+                            <p class="entry-meta">PowerShell &middot; Cryptography &middot; CLI Utility</p>
+                            <p class="entry-summary">A lightweight PowerShell utility to calculate, compare, and validate cryptographic hash values (SHA256, MD5) for software verification.</p>
+                            <a href="https://github.com/josephbroda/ps-hash" target="_blank" rel="noopener" class="entry-link">View repository on GitHub &rarr;</a>
+                        </li>
+                    </ul>
+                </section>
+
+                <section id="technical-focus" aria-labelledby="focus-heading">
+                    <h2 id="focus-heading">Core Technical Focus</h2>
+                    <dl class="focus-list">
+                        <dt>Windows &amp; Active Directory</dt>
+                        <dd>Active Directory, Group Policy (GPOs), Windows Server 2025 Core, Windows 11, RSAT, pfSense (DHCP &amp; firewall rules), and <code>ntdsutil</code>.</dd>
+
+                        <dt>Virtualization &amp; Homelab</dt>
+                        <dd>Proxmox VE, Proxmox Backup Server (PBS), ZFS (RAIDZ1, mirrors, snapshots), Network UPS Tools (NUT), Tailscale, and JetKVM.</dd>
+
+                        <dt>Scripting &amp; Tools</dt>
+                        <dd>PowerShell (<code>ps-hash</code>), Git, and GitHub.</dd>
+
+                        <dt>Hardware &amp; Troubleshooting</dt>
+                        <dd>PC hardware assembly, 12V automotive wiring, multimeter diagnostics, and root cause troubleshooting.</dd>
+                    </dl>
+                </section>
+
+                <footer class="doc-footer">
+                    <span>&copy; 2026 Joseph Broda</span>
+                    <span><a href="https://github.com/josephbroda" target="_blank" rel="noopener">GitHub</a> &middot; <a href="https://www.linkedin.com/in/joseph-broda-8175b0359" target="_blank" rel="noopener">LinkedIn</a></span>
+                </footer>
             </div>
-            <p class="section-card">I’m an IT student at Central Washington University with a strong
-                interest in systems administration. Whether I'm
-                deploying an Active Directory forest in my homelab or building cars, I'm at my best when I'm learning
-                how complex systems operate from a hands-on perspective.
-                When I'm not at a desk or in a garage, I’m usually hiking in the Cascades,
-                listening to music, or hanging out with my two Labs, Poppy and Hopper.
-            </p>
-        </section>
-    </main>
-    <footer>
-        <p>&copy; 2026 Joseph Broda</p>
-    </footer>
+        </main>
+    </div>
 </body>
 
 </html>

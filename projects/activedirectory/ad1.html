@@ -4,145 +4,148 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>JoeCorp - Initial Deployment</title>
+    <title>JoeCorp - Initial Deployment - Joseph Broda</title>
     <link rel="stylesheet" href="../../styles.css">
-
 </head>
 
 <body>
-    <nav class="nav-bar">
-        <div class="nav-container">
-            <a href="../../index.html" class="nav-logo">Joseph Broda - Portfolio</a>
-            <ul class="nav-links">
-                <li><a href="../../index.html">Home</a></li>
-                <li><a href="../../projects.html" class="active">Projects</a></li>
-                <!--     <li><a href="../../resume.html">Resume</a></li> -->
-            </ul>
-        </div>
-    </nav>
-
-    <main>
-        <section class="projects-header">
-            <h1>JoeCorp - Initial Deployment</h1>
-            <p>A self-guided exploration into on-premises Windows administration.</p>
-        </section>
-
-        <section class="project-details">
-            <div class="section-card">
-                <h2>Overview</h2>
-                <p>For as long as I've been interested in IT, Active Directory has fascinated me. I wanted to understand
-                    how a single login can manage an entire organization's worth of permissions, folders, and security
-                    policies. To do that, I built 'JoeCorp': a fully virtualized enterprise environment. I wanted to
-                    build a functional environment where I could break, fix, and learn on-prem Windows administration.
-                </p>
-                <br>
-                <p>This is the foundation for many projects built upon this infrastructure. This post details
-                    deploying the initial infrastructure and Active Directory domain.</p>
-            </div>
-            <div class="section-card">
-                <h2>Architecture</h2>
-                <ul>
-                    <li><strong>Networking: </strong>pfSense acts as a DHCP server and router for the environment. It's
-                        also
-                        functioning as a firewall to allow NTP traffic for time synchronization while maintaining an
-                        airgapped lab environment.</li>
-                    <li><strong>Domain Controllers: </strong>Two Windows Server 2025 Core VMs (DC01 and DC02). Core
-                        reduces attack surface and resource usage while also mirroring production environment
-                        best practices. </li>
-                    <li><strong>File Server: </strong>SRV01 acts as the heart of JoeCorp's data, handling mapped shared
-                        storage, roaming profiles, and home folder redirection for users.</li>
-                    <li><strong>Admin Workstation: </strong>A Windows 11 VM with RSAT installed to keep management tools
-                        separate from standard client systems and servers.</li>
-                    <li><strong>Domain Clients: </strong>Three Windows 11 VMs to explore user experience and group
-                        policies.</li>
-                </ul>
-            </div>
-            <div class="section-card">
-                <h2>The Half-Promoted DC</h2>
-                <p>One of the biggest learning experiences starting this project was a total failure during the
-                    promotion of DC02. A DNS misconfiguration on pfSense made DC02 hang during the promotion process. My
-                    initial troubleshooting attempts to fix the main DNS issue, manually setting the DNS server to DC01
-                    in the pfSense console, and re-running the promotion command were fruitless. AD Users and Computers
-                    would see DC02 as a "computer", but not a domain controller, thus being unable to replicate the
-                    forest and finish promotion.</p>
-                <br>
-                <ul>
-                    <li><strong>The Fix: </strong>Instead of wiping the VM and starting from scratch, I performed a
-                        metadata cleanup within Users and Computers, Sites and Services, DNS Manager, and
-                        <code>ntdsutil</code>. I then
-                        joined DC02 as a member first before promotion.
-                    </li>
-                    <li><strong>The Lesson: </strong>This taught me that in AD, there will often be more than one entry
-                        for a single object in different locations. Joining a server as a member first to verify the
-                        plumbing (DNS and connectivity) before promotion is a good way to catch issues early.</li>
-                </ul>
-            </div>
-            <div class="section-card">
-                <h2>Group Policy</h2>
-                <p>The real fun started with Group Policy. I've always wanted to see how deep the rabbit hole goes with
-                    locking down systems and user accounts and what could be done with it. I used dedicated security
-                    groups for specific types of policies to ease management. Employees, Admins, and IT staff each have
-                    their own groups to enforce different policies, along with more specialized groups for specific
-                    permissions.</p>
-                <br>
-                <p>The GPOs I implemented include:</p>
-                <ul>
-                    <li>Folder Redirection - Scoped to a 'HomeDrive' security group, this redirects member users'
-                        Documents, Desktop, Downloads folders to auto-created network shares on SRV01.</li>
-                    <li>Mapped Drive - Auto maps a 'Data' network share to all users on login.</li>
-                    <li>Wallpaper - Sets a special wallpaper for members of the 'Employee' group.</li>
-                    <li>Lockdown - Scoped to Employees, this disables administrative tools, access to the control panel,
-                        and even the C:\ drive to enforce usage of their shared network folders.</li>
-                    <li>PerfSettings - As my lab is hosted off-site and my dorm network speed isn't the best, I created
-                        this GPO to automatically disable UI features such as "View window contents while dragging" via
-                        the registry for every user to
-                        increase usability on every VM.</li>
-                </ul>
-                <br>
-                <p>The full GPO report can be found <a href="gporeport.html">here</a>.</p>
-            </div>
-            <div class="section-card">
-                <h2>Future Roadmap</h2>
-                <p>This is only the beginning for JoeCorp. Now that the foundation is poured, I'm planning to:</p>
-                <ul>
-                    <li>Simulate disasters</li>
-                    <li>Introduce VLANs and segmentation</li>
-                    <li>Experiment with automation, like replacing manual user onboarding with PowerShell scripts and
-                        Excel</li>
-                </ul>
-            </div>
-            <div class="section-card">
-                <h2>What I Learned</h2>
-                <ul>
-                    <li><strong>DNS is king: </strong>If AD is acting up, it's almost always a DNS issue.</li>
-                    <li><strong>Visibility vs. Permission: </strong>When creating my lockdown GPOs, I discovered there
-                        are
-                        two ways to disable access: hiding the tool and disabling the tool. Hiding the tool
-                        doesn't disable the tool, and vice-versa.</li>
-                    <li><strong>Context Matters: </strong>Learning the difference between User configuration and
-                        Computer configuration and how they apply was a major learning experience.</li>
-                    <li><strong>Necessary Compromise: </strong>I originally planned to keep
-                        this lab completely airgapped. However, I discovered that without periodic synchronization with
-                        a validated time server, the lab would fall apart if I needed to restore a VM from a snapshot
-                        due to clock drift. By allowing outbound connections to only <code>time.windows.com</code>, I
-                        was able to maintain the integrity of the lab while still having access to a reliable time
-                        source.</li>
-                </ul>
-            </div>
-            <div class="section-card">
-                <h2>Demonstrated Technologies & Skills</h2>
-                <div>
-                    <span class="tech-tag">Group Policy Management</span>
-                    <span class="tech-tag">Active Directory</span>
-                    <span class="tech-tag">Least Privilege Principles</span>
-                    <span class="tech-tag">Windows Administration</span>
+    <div class="doc-shell">
+        <aside class="sidebar">
+            <input type="checkbox" id="nav-toggle" class="nav-toggle" aria-label="Toggle navigation menu">
+            <div class="sidebar-header">
+                <div class="sidebar-brand">
+                    <a href="../../index.html" class="site-title">Joseph Broda</a>
+                    <span class="site-meta">Project Portfolio</span>
                 </div>
+                <label for="nav-toggle" class="nav-toggle-btn">Menu</label>
             </div>
-        </section>
-    </main>
-    <footer>
-        <p>&copy; 2026 Joseph Broda</p>
-    </footer>
+
+            <nav class="sidebar-nav" aria-label="Primary documentation navigation">
+                <div class="nav-group">
+                    <p class="nav-heading">Documentation</p>
+                    <ul class="nav-list">
+                        <li><a href="../../index.html">Overview</a></li>
+                        <li><a href="../../projects.html">Projects Index</a></li>
+                        <!-- <li><a href="../../resume.html">Resume</a></li> -->
+                    </ul>
+                </div>
+
+                <div class="nav-group">
+                    <p class="nav-heading">Project Entries</p>
+                    <ul class="nav-list">
+                        <li>
+                            <a href="ad1.html" aria-current="page">JoeCorp: Active Directory</a>
+                            <ul class="nav-sublist">
+                                <li><a href="#overview">Overview</a></li>
+                                <li><a href="#architecture">Architecture</a></li>
+                                <li><a href="#half-promoted-dc">The Half-Promoted DC</a></li>
+                                <li><a href="#group-policy">Group Policy</a></li>
+                                <li><a href="#future-roadmap">Future Roadmap</a></li>
+                                <li><a href="#what-i-learned">What I Learned</a></li>
+                                <li><a href="#technologies-skills">Demonstrated Technologies &amp; Skills</a></li>
+                            </ul>
+                        </li>
+                        <li><a href="../proxmoxserver.html">Remote Proxmox Server</a></li>
+                        <li><a href="../fiero.html">The Fiero Fuel Fiasco</a></li>
+                        <li><a href="https://github.com/josephbroda/ps-hash" target="_blank" rel="noopener">ps-hash (GitHub)</a></li>
+                    </ul>
+                </div>
+
+                <div class="nav-group">
+                    <p class="nav-heading">Links</p>
+                    <ul class="nav-list">
+                        <li><a href="https://github.com/josephbroda" target="_blank" rel="noopener">GitHub</a></li>
+                        <li><a href="https://www.linkedin.com/in/joseph-broda-8175b0359" target="_blank" rel="noopener">LinkedIn</a></li>
+                    </ul>
+                </div>
+            </nav>
+        </aside>
+
+        <main class="doc-main">
+            <article class="doc-content">
+                <header class="doc-header">
+                    <p class="doc-breadcrumb"><a href="../../index.html">Overview</a> / <a href="../../projects.html">Projects</a> / JoeCorp - Initial Deployment</p>
+                    <h1>JoeCorp - Initial Deployment</h1>
+                    <p class="doc-lead">A self-guided exploration into on-premises Windows administration.</p>
+                </header>
+
+                <section id="overview" aria-labelledby="overview-heading">
+                    <h2 id="overview-heading">Overview</h2>
+                    <p>For as long as I've been interested in IT, Active Directory has fascinated me. I wanted to understand how a single login can manage an entire organization's worth of permissions, folders, and security policies. To do that, I built 'JoeCorp': a fully virtualized enterprise environment. I wanted to build a functional environment where I could break, fix, and learn on-prem Windows administration.</p>
+                    <p>This is the foundation for many projects built upon this infrastructure. This post details deploying the initial infrastructure and Active Directory domain.</p>
+                </section>
+
+                <section id="architecture" aria-labelledby="architecture-heading">
+                    <h2 id="architecture-heading">Architecture</h2>
+                    <ul>
+                        <li><strong>Networking: </strong>pfSense acts as a DHCP server and router for the environment. It's also functioning as a firewall to allow NTP traffic for time synchronization while maintaining an airgapped lab environment.</li>
+                        <li><strong>Domain Controllers: </strong>Two Windows Server 2025 Core VMs (DC01 and DC02). Core reduces attack surface and resource usage while also mirroring production environment best practices.</li>
+                        <li><strong>File Server: </strong>SRV01 acts as the heart of JoeCorp's data, handling mapped shared storage, roaming profiles, and home folder redirection for users.</li>
+                        <li><strong>Admin Workstation: </strong>A Windows 11 VM with RSAT installed to keep management tools separate from standard client systems and servers.</li>
+                        <li><strong>Domain Clients: </strong>Three Windows 11 VMs to explore user experience and group policies.</li>
+                    </ul>
+                </section>
+
+                <section id="half-promoted-dc" aria-labelledby="half-promoted-heading">
+                    <h2 id="half-promoted-heading">The Half-Promoted DC</h2>
+                    <p>One of the biggest learning experiences starting this project was a total failure during the promotion of DC02. A DNS misconfiguration on pfSense made DC02 hang during the promotion process. My initial troubleshooting attempts to fix the main DNS issue, manually setting the DNS server to DC01 in the pfSense console, and re-running the promotion command were fruitless. AD Users and Computers would see DC02 as a "computer", but not a domain controller, thus being unable to replicate the forest and finish promotion.</p>
+                    <ul>
+                        <li><strong>The Fix: </strong>Instead of wiping the VM and starting from scratch, I performed a metadata cleanup within Users and Computers, Sites and Services, DNS Manager, and <code>ntdsutil</code>. I then joined DC02 as a member first before promotion.</li>
+                        <li><strong>The Lesson: </strong>This taught me that in AD, there will often be more than one entry for a single object in different locations. Joining a server as a member first to verify the plumbing (DNS and connectivity) before promotion is a good way to catch issues early.</li>
+                    </ul>
+                </section>
+
+                <section id="group-policy" aria-labelledby="gpo-heading">
+                    <h2 id="gpo-heading">Group Policy</h2>
+                    <p>The real fun started with Group Policy. I've always wanted to see how deep the rabbit hole goes with locking down systems and user accounts and what could be done with it. I used dedicated security groups for specific types of policies to ease management. Employees, Admins, and IT staff each have their own groups to enforce different policies, along with more specialized groups for specific permissions.</p>
+                    <p>The GPOs I implemented include:</p>
+                    <ul>
+                        <li>Folder Redirection - Scoped to a 'HomeDrive' security group, this redirects member users' Documents, Desktop, Downloads folders to auto-created network shares on SRV01.</li>
+                        <li>Mapped Drive - Auto maps a 'Data' network share to all users on login.</li>
+                        <li>Wallpaper - Sets a special wallpaper for members of the 'Employee' group.</li>
+                        <li>Lockdown - Scoped to Employees, this disables administrative tools, access to the control panel, and even the C:\ drive to enforce usage of their shared network folders.</li>
+                        <li>PerfSettings - As my lab is hosted off-site and my dorm network speed isn't the best, I created this GPO to automatically disable UI features such as "View window contents while dragging" via the registry for every user to increase usability on every VM.</li>
+                    </ul>
+                    <p>The full GPO report can be found <a href="gporeport.html">here</a>.</p>
+                </section>
+
+                <section id="future-roadmap" aria-labelledby="roadmap-heading">
+                    <h2 id="roadmap-heading">Future Roadmap</h2>
+                    <p>This is only the beginning for JoeCorp. Now that the foundation is poured, I'm planning to:</p>
+                    <ul>
+                        <li>Simulate disasters</li>
+                        <li>Introduce VLANs and segmentation</li>
+                        <li>Experiment with automation, like replacing manual user onboarding with PowerShell scripts and Excel</li>
+                    </ul>
+                </section>
+
+                <section id="what-i-learned" aria-labelledby="learned-heading">
+                    <h2 id="learned-heading">What I Learned</h2>
+                    <ul>
+                        <li><strong>DNS is king: </strong>If AD is acting up, it's almost always a DNS issue.</li>
+                        <li><strong>Visibility vs. Permission: </strong>When creating my lockdown GPOs, I discovered there are two ways to disable access: hiding the tool and disabling the tool. Hiding the tool doesn't disable the tool, and vice-versa.</li>
+                        <li><strong>Context Matters: </strong>Learning the difference between User configuration and Computer configuration and how they apply was a major learning experience.</li>
+                        <li><strong>Necessary Compromise: </strong>I originally planned to keep this lab completely airgapped. However, I discovered that without periodic synchronization with a validated time server, the lab would fall apart if I needed to restore a VM from a snapshot due to clock drift. By allowing outbound connections to only <code>time.windows.com</code>, I was able to maintain the integrity of the lab while still having access to a reliable time source.</li>
+                    </ul>
+                </section>
+
+                <section id="technologies-skills" aria-labelledby="skills-heading">
+                    <h2 id="skills-heading">Demonstrated Technologies &amp; Skills</h2>
+                    <ul>
+                        <li>Group Policy Management</li>
+                        <li>Active Directory</li>
+                        <li>Least Privilege Principles</li>
+                        <li>Windows Administration</li>
+                    </ul>
+                </section>
+
+                <footer class="doc-footer">
+                    <span><a href="../../projects.html">&larr; Projects Index</a></span>
+                    <span><a href="../proxmoxserver.html">Next: Remote Proxmox Server &rarr;</a></span>
+                </footer>
+            </article>
+        </main>
+    </div>
 </body>
 
 </html>
